@@ -24,7 +24,7 @@ Prototype de visualisation construit sur le jeu **Chicago Crimes (Chicago Police
 | 2c | Clustering spatial (DBSCAN) | Franck TANKHAPANYA | Terminé |
 | 3 | Tableau de bord Dash | Franck TANKHAPANYA | Terminé |
 | Bonus | Second dataset : météo (Open-Meteo) | Sina BALAEI | Terminé |
-| 5 | Slides (`slides/SAIFOUDINE_slides.pdf`) | Nayl SAIFOUDINE | Slides rédigées, répétition à faire |
+| 5 | Slides (`slides/SAIFOUDINE_slides.pdf`) | Nayl SAIFOUDINE | Terminé |
 
 Le code est organisé en fonctions, toutes appelées depuis le bloc `main` du notebook.
 
