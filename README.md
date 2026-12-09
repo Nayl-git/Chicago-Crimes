@@ -9,23 +9,22 @@ Prototype de visualisation construit sur le jeu **Chicago Crimes (Chicago Police
 - Dimensions : temporelle (`date`), spatiale (`latitude`, `longitude`, `district`, `community_area`…), analytique (`primary_type`, `arrest`, `domestic`…)
 
 ## Équipe
-Les membres sont les collaborateurs du dépôt (pseudos GitHub) :
-- Nayl-git (chef d'équipe) : données, chargement et nettoyage
-- PierreBoudraa : requêtes de regroupement et de motifs fréquents
-- francktank
-- SinaESILV
+- **Nayl SAIFOUDINE** (chef d'équipe, GitHub : Nayl-git) : données, chargement et nettoyage, slides
+- **Pierre BOUDRAA** (GitHub : PierreBoudraa) : requêtes de regroupement et de motifs fréquents
+- **Franck TANKHAPANYA** (GitHub : francktank) : clustering spatial et tableau de bord
+- **Sina BALAEI** (GitHub : SinaESILV) : prévision temporelle et bonus météo
 
 ## Avancement
 | Étape | Description | Responsable | Statut |
 |---|---|---|---|
-| 1 | Chargement et exploration des données | Nayl-git | Terminé |
-| 2a | Requête de regroupement (`groupby`) | PierreBoudraa | Terminé |
-| 2b | Motifs fréquents (Apriori) | PierreBoudraa | Terminé |
-| 2c | Prévision temporelle (Holt-Winters, SARIMA) | SinaESILV | Terminé |
-| 2c | Clustering spatial (DBSCAN) | francktank | Terminé |
-| 3 | Tableau de bord Dash | francktank | Terminé |
-| Bonus | Second dataset : météo (Open-Meteo) | SinaESILV | Terminé |
-| 5 | Slides (`slides/SAIFOUDINE_slides.pdf`) | Nayl-git | Slides rédigées, répétition à faire |
+| 1 | Chargement et exploration des données | Nayl SAIFOUDINE | Terminé |
+| 2a | Requête de regroupement (`groupby`) | Pierre BOUDRAA | Terminé |
+| 2b | Motifs fréquents (Apriori) | Pierre BOUDRAA | Terminé |
+| 2c | Prévision temporelle (Holt-Winters, SARIMA) | Sina BALAEI | Terminé |
+| 2c | Clustering spatial (DBSCAN) | Franck TANKHAPANYA | Terminé |
+| 3 | Tableau de bord Dash | Franck TANKHAPANYA | Terminé |
+| Bonus | Second dataset : météo (Open-Meteo) | Sina BALAEI | Terminé |
+| 5 | Slides (`slides/SAIFOUDINE_slides.pdf`) | Nayl SAIFOUDINE | Slides rédigées, répétition à faire |
 
 Le code est organisé en fonctions, toutes appelées depuis le bloc `main` du notebook.
 

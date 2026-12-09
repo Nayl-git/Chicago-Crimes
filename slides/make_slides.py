@@ -232,7 +232,7 @@ def new_slide(prs, title, number, notes):
     add_rect(slide, 0, 0, 13.333, 0.12, BLUE)
     add_text(slide, 0.6, 0.35, 12.1, 1.0, [title], size=30, bold=True, anchor=MSO_ANCHOR.MIDDLE)
     add_text(slide, 0.6, 7.0, 10, 0.35,
-             ["Chicago Crimes · Chicago Police Department · Nayl-git, PierreBoudraa, francktank, SinaESILV"],
+             ["Chicago Crimes · Chicago Police Department · Nayl SAIFOUDINE, Pierre BOUDRAA, Franck TANKHAPANYA, Sina BALAEI"],
              size=11, color=GREY)
     add_text(slide, 12.0, 7.0, 0.8, 0.35, [str(number)], size=11, color=GREY, align=PP_ALIGN.RIGHT)
     slide.notes_slide.notes_text_frame.text = notes
@@ -263,7 +263,7 @@ def build_presentation(figures, numbers):
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
     # Métadonnées du fichier (sinon python-pptx laisse celles de son modèle par défaut)
-    team = "Nayl-git, PierreBoudraa, francktank, SinaESILV"
+    team = "Nayl SAIFOUDINE, Pierre BOUDRAA, Franck TANKHAPANYA, Sina BALAEI"
     props = prs.core_properties
     props.title = "Chicago Crimes - Programming for Data Science (ESILV)"
     props.subject = "Projet final : Chicago Crimes, Chicago Police Department"
@@ -281,7 +281,7 @@ def build_presentation(figures, numbers):
              size=26, color="#DCE6F5")
     add_text(s, 1.1, 4.7, 11, 1.4, [
         ("Programming for Data Science · ESILV", {"size": 18, "color": "#DCE6F5"}),
-        ("Nayl-git · PierreBoudraa · francktank · SinaESILV", {"size": 20, "color": "#FFFFFF", "bold": True}),
+        ("Nayl SAIFOUDINE · Pierre BOUDRAA · Franck TANKHAPANYA · Sina BALAEI", {"size": 20, "color": "#FFFFFF", "bold": True}),
         ("github.com/Nayl-git/Chicago-Crimes", {"size": 16, "color": "#9FB6D9"}),
     ])
     s.notes_slide.notes_text_frame.text = (
