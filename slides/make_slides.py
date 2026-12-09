@@ -39,13 +39,16 @@ FONT = "Calibri"
 # ----------------------------------------------------------------------------
 # Function for loading the functions defined in the notebook
 # Input: path of the notebook
-# Output: a dict (namespace) containing every function and constant of the notebook
+# Output: a dict (namespace) containing every function and constant of the notebook,
+#         plus STATSMODELS_OK (False if statsmodels could not be imported)
 def load_notebook_functions(path="SAIFOUDINE_notebook.ipynb"):
+    statsmodels_ok = True
     try:
         import statsmodels.tsa.holtwinters  # noqa: F401
         import statsmodels.tsa.seasonal  # noqa: F401
         import statsmodels.tsa.statespace.sarimax  # noqa: F401
     except Exception:
+        statsmodels_ok = False
         for loaded in [m for m in sys.modules if m.startswith("statsmodels")]:
             del sys.modules[loaded]  # retire les modules à moitié chargés
         # Les graphiques de ces slides n'utilisent pas la prévision : si statsmodels est
@@ -56,7 +59,7 @@ def load_notebook_functions(path="SAIFOUDINE_notebook.ipynb"):
             sys.modules[name] = MagicMock()
     nb = json.load(open(path, encoding="utf-8"))
     code = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
-    namespace = {"__name__": "notebook"}
+    namespace = {"__name__": "notebook", "STATSMODELS_OK": statsmodels_ok}
     exec(compile(code[:code.index("if __name__")], "notebook", "exec"), namespace)
     return namespace
 
@@ -135,6 +138,31 @@ def figure_weather(weather_results):
             transform=ax.transAxes, fontsize=13, color=NAVY, va="top")
     style_axes(ax)
     path = os.path.join(FIG_DIR, "weather_monthly.png")
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+    return path
+
+
+# Function for the forecast figure (slide 4)
+# Input: results, dict returned by query_forecast ("series", "forecast", "recent", "best_model")
+# Output: path of the saved png (observed series, forecast with its 95 % interval, known months)
+def figure_forecast(results):
+    observed = results["series"]["observed"]
+    forecast, recent = results["forecast"], results["recent"]
+    fig, ax = plt.subplots(figsize=(12.1, 3.9), dpi=200)
+    ax.fill_between(forecast.index, forecast["lower"], forecast["upper"], color=BLUE, alpha=0.15,
+                    linewidth=0, label="intervalle à 95 %")
+    ax.plot(observed.index, observed, color=NAVY, lw=1.8, label="observé")
+    ax.plot(forecast.index, forecast["forecast"], color=BLUE, lw=3,
+            label=f"prévision ({results['best_model']})")
+    if len(recent) > 0:  # mois déjà connus de l'année prévue : contrôle de la prévision
+        ax.scatter(recent.index, recent, color=ORANGE, s=40, zorder=5, label="déjà observé")
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v / 1000:.0f} k"))
+    ax.set_ylabel("Crimes par mois", color=GREY, fontsize=13)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=4, frameon=False, fontsize=12, labelcolor=NAVY)
+    style_axes(ax)
+    path = os.path.join(FIG_DIR, "forecast.png")
     fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)
@@ -388,12 +416,19 @@ def main():
     groupby = nb["query_groupby"](df)
     spatial = nb["query_spatial_clustering"](df, eps_m=250, min_samples=50)
     weather_results = nb["query_weather"](df, monthly, weather)
+    # Prévision : calculée seulement si statsmodels fonctionne, sinon on recadre la capture du dashboard
+    forecast_results = nb["query_forecast"](monthly) if nb["STATSMODELS_OK"] else None
+    if forecast_results is not None:
+        total = forecast_results["forecast"]["forecast"].sum()
+        last_year = forecast_results["series"]["observed"].iloc[-12:].sum()
+        print(f"Prévision sur 12 mois : {total:,.0f} crimes ({(total / last_year - 1) * 100:+.1f} % "
+              f"vs les 12 derniers mois complets) ; MAPE {forecast_results['metrics']['MAPE (%)'].min()} %")
 
     figures = {
         "arrest": figure_arrest(groupby["by_type"], df["arrest"].mean() * 100),
         "map": figure_map(spatial),
         "weather": figure_weather(weather_results),
-        "forecast": crop_forecast(),
+        "forecast": figure_forecast(forecast_results) if forecast_results else crop_forecast(),
     }
     prs = build_presentation(figures, {})
     prs.save(OUT_PPTX)

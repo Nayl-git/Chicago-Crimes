@@ -55,7 +55,7 @@ L'API renvoie parfois une erreur 503 : le script réessaie automatiquement.
 Les chiffres 2a, 2b et spatiaux portent sur l'échantillon de 20 % ; la prévision utilise les comptes de toute la base. Les résultats détaillés et les interprétations sont dans le notebook.
 
 ## Tableau de bord
-Un onglet par requête (regroupement, motifs fréquents, prévision, points chauds, météo). Une version HTML statique est dans [results/dashboard.html](results/dashboard.html). Elle ne contient pas encore la prévision ni la météo, qui sont dans le tableau de bord lancé par le notebook : le fichier sera régénéré à la prochaine exécution complète du notebook. Captures d'écran, dans `results/` :
+Un onglet par requête (regroupement, motifs fréquents, prévision, points chauds, météo). Une version HTML statique des cinq onglets (regroupement, motifs fréquents, prévision, points chauds, météo) est dans [results/dashboard.html](results/dashboard.html), générée par le notebook (`results/SAIFOUDINE_dashboard.html` en est la copie à livrer). Captures d'écran, dans `results/` :
 
 ![Regroupement](results/capture_2a.png)
 ![Motifs fréquents](results/capture_2b.png)
