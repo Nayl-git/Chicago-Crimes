@@ -25,7 +25,7 @@ Les membres sont les collaborateurs du dépôt (pseudos GitHub) :
 | 2c | Clustering spatial (DBSCAN) | francktank | Terminé |
 | 3 | Tableau de bord Dash | francktank | Terminé |
 | Bonus | Second dataset : météo (Open-Meteo) | SinaESILV | Terminé |
-| 5 | Slides et présentation | à attribuer | À faire |
+| 5 | Slides et présentation | Nayl-git | À faire |
 
 Le code est organisé en fonctions, toutes appelées depuis le bloc `main` du notebook.
 
