@@ -33,7 +33,7 @@ Le code est organisé en fonctions, toutes appelées depuis le bloc `main` du no
 ```bash
 pip install -r requirements.txt
 python download_data.py      # télécharge les données dans data/ (quelques minutes)
-jupyter notebook Chicago_Crimes_notebook.ipynb
+jupyter notebook SAIFOUDINE_notebook.ipynb
 ```
 Dans le notebook, exécuter toutes les cellules. Le bloc `main` charge les données, calcule les indicateurs, exporte le tableau de bord dans `results/dashboard.html` puis le lance sur http://127.0.0.1:8050.
 

@@ -5,7 +5,7 @@ Utilisation, depuis la racine du dépôt :
 Prérequis : data/crimes_sample.csv, data/monthly_counts.csv, data/weather_chicago.csv
 (créés par download_data.py et par le notebook), python-pptx, matplotlib.
 
-Sortie : slides/figures/*.png et slides/slides_Chicago_Crimes.pptx
+Sortie : slides/figures/*.png et slides/SAIFOUDINE_slides.pptx
 Les fonctions d'analyse sont reprises du notebook (aucune formule n'est recopiée ici).
 """
 import json
@@ -27,7 +27,7 @@ from pptx.util import Emu, Inches, Pt
 
 warnings.filterwarnings("ignore")
 FIG_DIR = os.path.join("slides", "figures")
-OUT_PPTX = os.path.join("slides", "slides_Chicago_Crimes.pptx")
+OUT_PPTX = os.path.join("slides", "SAIFOUDINE_slides.pptx")
 
 NAVY, BLUE, ORANGE = "#1F2A44", "#257DE0", "#E8743B"
 GREY, LIGHT = "#6B7280", "#F3F5F9"
@@ -40,7 +40,7 @@ FONT = "Calibri"
 # Function for loading the functions defined in the notebook
 # Input: path of the notebook
 # Output: a dict (namespace) containing every function and constant of the notebook
-def load_notebook_functions(path="Chicago_Crimes_notebook.ipynb"):
+def load_notebook_functions(path="SAIFOUDINE_notebook.ipynb"):
     try:
         import statsmodels.tsa.holtwinters  # noqa: F401
         import statsmodels.tsa.seasonal  # noqa: F401
