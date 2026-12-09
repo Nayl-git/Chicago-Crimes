@@ -6,6 +6,7 @@ dash
 mlxtend
 statsmodels
 scikit-learn
-folium
 requests
 jupyter
+pillow
+python-pptx

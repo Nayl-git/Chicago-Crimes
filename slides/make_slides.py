@@ -262,6 +262,14 @@ def add_stat(slide, x, y, w, number, caption, color=BLUE):
 def build_presentation(figures, numbers):
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
+    # Métadonnées du fichier (sinon python-pptx laisse celles de son modèle par défaut)
+    team = "Nayl-git, PierreBoudraa, francktank, SinaESILV"
+    props = prs.core_properties
+    props.title = "Chicago Crimes - Programming for Data Science (ESILV)"
+    props.subject = "Projet final : Chicago Crimes, Chicago Police Department"
+    props.author = team
+    props.last_modified_by = team
+    props.comments = ""
 
     # --- Slide 1 : titre -------------------------------------------------------
     s = prs.slides.add_slide(prs.slide_layouts[6])

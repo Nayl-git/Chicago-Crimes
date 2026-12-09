@@ -25,7 +25,7 @@ Les membres sont les collaborateurs du dépôt (pseudos GitHub) :
 | 2c | Clustering spatial (DBSCAN) | francktank | Terminé |
 | 3 | Tableau de bord Dash | francktank | Terminé |
 | Bonus | Second dataset : météo (Open-Meteo) | SinaESILV | Terminé |
-| 5 | Slides et présentation | Nayl-git | À faire |
+| 5 | Slides (`slides/SAIFOUDINE_slides.pdf`) | Nayl-git | Slides rédigées, répétition à faire |
 
 Le code est organisé en fonctions, toutes appelées depuis le bloc `main` du notebook.
 
@@ -61,3 +61,9 @@ Un onglet par requête (regroupement, motifs fréquents, prévision, points chau
 ![Motifs fréquents](results/capture_2b.png)
 ![Prévision](results/capture_prevision.png)
 ![Points chauds](results/capture_points_chauds.png)
+
+## Sources et licences
+- **Crimes (jeu principal)** : Chicago Police Department, via le Chicago Data Portal, « Crimes – 2001 to Present » (`ijzp-q8t2`), https://data.cityofchicago.org/resource/ijzp-q8t2. Données publiques de la ville de Chicago, voir les conditions d'utilisation du portail.
+- **Météo (bonus)** : Open-Meteo.com, API Historical Weather (https://open-meteo.com), qui s'appuie sur la réanalyse ERA5 de Copernicus / ECMWF. Selon les conditions d'utilisation d'Open-Meteo, les données sont fournies sous licence CC BY 4.0 pour un usage non commercial (ici, un projet pédagogique).
+- Les données ne sont pas redistribuées dans ce dépôt : elles sont téléchargées par `download_data.py` et par le notebook.
+- Projet réalisé dans un cadre pédagogique (ESILV, Programming for Data Science). Les analyses décrivent des corrélations sur des données publiques et ne portent aucun jugement sur les quartiers.
